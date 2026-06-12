@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Rosario Campos</title>
+  <meta name="description" content="About me, my interests, and how to get in touch.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="dot"></span>Rosario Campos</a>
+      <button class="nav-toggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="banner reveal">
+        <span class="eyebrow" style="color:rgba(255,255,255,.8)">About</span>
+        <h1 style="margin-top:8px;">Who I am</h1>
+        <p>A bit about my background, what I'm interested in, and how to reach me.</p>
+      </div>
+
+      <div class="about-grid">
+        <!-- ============ SIDE: photo + resume + contact ============ -->
+        <aside class="about-side reveal">
+          <!-- ===== EDIT: replace the placeholder with your photo =====
+               1. Put your photo in the  images/  folder (e.g. images/me.jpg)
+               2. Delete the <div class="photo-placeholder"> line below
+               3. Uncomment the <img> line below it -->
+          
+          <img class="about-photo" src="images/me.jpeg" alt="Rosario Campos"> 
+
+          <!-- ===== EDIT: put your resume PDF in the folder as resume.pdf ===== -->
+          <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            Download résumé
+          </a>
+
+          <h3 style="font-family:'Bricolage Grotesque';font-size:1.05rem;margin:30px 0 6px;">Contact</h3>
+          <ul class="contact-list">
+            <!-- ===== EDIT all of these ===== -->
+            <li><span class="k">Email</span><a href="mailto:rc4549@nyu.edu">rc4549@nyu.edu</a></li>
+            <li><span class="k">GitHub</span><a href="https://github.com/yourusername" target="_blank" rel="noopener">@yourusername</a></li>
+            <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">/in/rosario-campos</a></li>
+            <li><span class="k">Location</span><span style="color:var(--ink-soft)">New York, United States</span></li>
+          </ul>
+        </aside>
+
+        <!-- ============ MAIN: bio + interests ============ -->
+        <div class="about-prose reveal">
+          <!-- ===== EDIT this whole bio ===== -->
+          <p style="font-size:1.12rem;color:var(--ink);">
+            I'm a student and engineer-in-training focused on the space where hardware,
+            software, and data meet. I like taking an idea all the way from a sketch on
+            paper to something real you can use &mdash; whether that's a circuit board, a
+            web app, or a model that finds patterns in messy data.
+          </p>
+          <p>
+            Over the next couple of months I'm building a series of projects across
+            electrical and computer engineering, PCB design, web development, AI, and
+            data science. Each one is documented on this site, design process and all.
+            This portfolio itself is the first of those projects.
+          </p>
+
+          <h3>Fields I'm working in</h3>
+          <ul class="interest-list">
+            <li>Electrical Engineering</li>
+            <li>Computer Engineering</li>
+            <li>PCB Design</li>
+            <li>Web Development</li>
+            <li>AI / Machine Learning</li>
+            <li>R&amp;D</li>
+            <li>FPGAs</li>
+            <li>Data Centers</li>
+            <li>Data Science</li>
+            <li>Data Analysis</li>
+            <li>Finance</li>
+            <li>Consulting</li>
+          </ul>
+
+          <h3>What I'm doing right now</h3>
+          <p>
+            Building projects, taking courses, and earning certifications &mdash; then
+            documenting all of it here. If any of this lines up with what your team is
+            working on, I'd love to talk.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="yr"></span> Rosario Campos</span>
+      <span>
+        <a href="mailto:rc4549@nyu.edu">Email</a> ·
+        <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  <script src="main.js"></script>
+</body>
+</html>
