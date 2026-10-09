@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ===== EDIT: page title shown in the browser tab ===== -->
-  <title>Rosario Campos — Engineering Portfolio</title>
-  <meta name="description" content="Portfolio of engineering, software, and design projects.">
+  <title>Rosario Campos — Computer Engineering Portfolio</title>
+  <meta name="description" content="Rosario Campos, Computer Engineering at NYU Tandon (B.S. May 2027). PCB design in Altium, embedded systems, STM32, Arduino, and rocket ground support equipment. Seeking full-time electrical, hardware, and embedded engineering roles.">
+  <meta property="og:title" content="Rosario Campos — Computer Engineering Portfolio">
+  <meta property="og:description" content="Rosario Campos, Computer Engineering at NYU Tandon (B.S. May 2027). PCB design in Altium, embedded systems, STM32, Arduino, and rocket ground support equipment. Seeking full-time electrical, hardware, and embedded engineering roles.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237053d6'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'%3ERC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ============ NAV (same on every page) ============ -->
   <nav class="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html"><span class="dot"></span>Rosario Campos</a>
@@ -21,83 +23,196 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
       </ul>
     </div>
   </nav>
 
   <!-- ============ HERO ============ -->
   <header class="hero">
-    <div class="wrap">
-      <!-- ===== EDIT everything in this block with your own details ===== -->
-      <span class="eyebrow reveal">Engineering · Software · Design</span>
-      <h1 class="reveal">Hi, I'm <span class="accent">Rosario Campos.</span><br>I build things that work.</h1>
-      <p class="lead reveal">
-        Welcome to my portfolio. I'm a student and maker working across electrical
-        and computer engineering, PCB design, web development, AI, and data. This
-        site is where I document everything I build &mdash; from circuit boards to
-        web apps &mdash; with the full design process behind each one.
-      </p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="projects.html">View projects
-          <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="about.html">About me</a>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status-pill reveal"><span class="pulse"></span>Seeking full-time roles · B.S. May 2027</span>
+        <h1 class="reveal" style="margin-top:28px;">Rosario Campos</h1>
+        <p class="reveal" style="font-size:1.15rem;font-weight:600;color:var(--violet);margin:-10px 0 18px;letter-spacing:.01em;">Computer Engineering · PCB Design · Embedded Systems</p>
+        <p class="lead reveal">
+          Computer Engineering student at <strong>NYU Tandon School of Engineering</strong> with hands-on experience in
+          <strong>multi-layer PCB design</strong> (Altium Designer), <strong>embedded firmware</strong> (STM32, Arduino, C/C++),
+          and <strong>ground support equipment</strong> for NYU Rogue Aerospace. Seeking full-time
+          <strong>electrical, hardware, and embedded engineering</strong> positions.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="projects.html">View projects <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Résumé</a>
+          <a class="btn btn-ghost" href="mailto:rc4549@nyu.edu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Contact</a>
+        </div>
       </div>
-
-      <!-- discipline chips: edit / add / remove freely -->
-      <div class="chips reveal">
-        <span class="chip">Electrical Engineering</span>
-        <span class="chip">Computer Engineering</span>
-        <span class="chip">PCB Design</span>
-        <span class="chip">Web Development</span>
-        <span class="chip">AI / ML</span>
-        <span class="chip">FPGAs</span>
-        <span class="chip">Data Science</span>
-        <span class="chip">R&amp;D</span>
+      <div class="hero-photo reveal">
+        <img src="images/me.jpeg" alt="Rosario Campos">
+        <div class="badge"><strong>NYU Tandon</strong>B.S. Computer Engineering · May 2027</div>
       </div>
     </div>
   </header>
 
-  <!-- ============ QUICK LINKS TO PROJECTS ============ -->
-  <section class="section" style="padding-top:24px;">
+  <!-- ============ QUICK FACTS ============ -->
+  <section style="padding-bottom:24px;">
     <div class="wrap">
-      <span class="eyebrow">Jump to</span>
-      <h2 class="head">Projects</h2>
-      <!-- ===== EDIT: one .qlink per project. Point href to its detail page. ===== -->
-      <div class="qlinks">
-        <a class="qlink" href="project-portfolio-website.html">
-          <span><span class="num">01</span><br><strong>Portfolio Website</strong></span>
-          <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="facts reveal">
+        <div class="fact"><div class="big">PCB Design</div><div class="small">4-layer STM32F405 flight controller; NYUno STM32 development board; Altium Designer</div></div>
+        <div class="fact"><div class="big">Embedded</div><div class="small">STM32, Arduino, C/C++, I²C, SWD, XBee wireless telemetry</div></div>
+        <div class="fact"><div class="big">GSE</div><div class="small">Solenoids, relays, servos, and pressure sensors for NYU Rogue Aerospace</div></div>
+        <div class="fact"><div class="big">Bilingual</div><div class="small">Fluent in English and Spanish</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED PROJECTS ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="label">Featured work</span>
+          <h2 class="head">Selected projects</h2>
+        </div>
+        <a class="btn btn-ghost" href="projects.html">All projects <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="feat-grid">
+        <a class="feat reveal" href="project-nyudronefc.html">
+          <div class="card-thumb">
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg></div>
+            <img data-slot="nyudronefc-thumb" alt="NYUDroneFC — Quadcopter Flight Controller PCB" style="position:relative">
+            <div class="card-tags"><span class="tag">PCB</span><span class="tag">Altium</span></div>
+          </div>
+          <div class="feat-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="label">PCB Design</span><span class="status done">Layout complete</span></div>
+            <h3>NYUDroneFC Flight Controller PCB</h3>
+            <p>4-layer STM32F405 flight controller PCB designed in Altium Designer. Project lead for schematic capture and layout: 24 V-to-3.3 V power tree, IMU, EEPROM, INA226 power monitoring, three I²C buses, and 90 Ω differential USB.</p>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
         </a>
-        <a class="qlink" href="projects.html#project-02">
-          <span><span class="num">02</span><br><strong>PCB Design Project</strong></span>
-          <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <a class="feat reveal" href="project-rogue-gse.html">
+          <div class="card-thumb">
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19 5a10 10 0 010 14M5 19A10 10 0 015 5"/></svg></div>
+            <img data-slot="rogue-gse-thumb" alt="Ground Support Equipment (GSE) — NYU Rogue Aerospace" style="position:relative">
+            <div class="card-tags"><span class="tag">GSE</span><span class="tag">Embedded</span></div>
+          </div>
+          <div class="feat-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="label">Embedded Systems · Rocketry</span><span class="status wip">Ongoing</span></div>
+            <h3>Rogue Aerospace GSE</h3>
+            <p>Wiring and firmware for rocket ground support equipment: Arduino-controlled relay modules switching 12 V solenoid valves, servos, pressure sensors, and XBee wireless command and telemetry. Bench-tested for sensor accuracy, link stability, and end-to-end valve response.</p>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
         </a>
-        <a class="qlink" href="projects.html#project-03">
-          <span><span class="num">03</span><br><strong>AI / ML Project</strong></span>
-          <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="qlink" href="projects.html">
-          <span><span class="num">+</span><br><strong>See all projects</strong></span>
-          <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <a class="feat reveal" href="project-stm32-dev-board.html">
+          <div class="card-thumb">
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M5 8h2M5 11h2M5 14h2M17 8h2M17 11h2M17 14h2M12 4.5V9M12 15v4.5"/></svg></div>
+            <img data-slot="stm32-dev-board-thumb" alt="NYUno — STM32 Development Board" style="position:relative">
+            <div class="card-tags"><span class="tag">PCB</span><span class="tag">STM32</span></div>
+          </div>
+          <div class="feat-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="label">PCB Design</span><span class="status done">Design complete</span></div>
+            <h3>NYUno STM32 Development Board</h3>
+            <p>Independently designed STM32 development board in the Arduino Uno form factor. 6–36 V input with LMR51450 buck and LM3940 LDO, TPS2113 power multiplexing, protected USB-C with 90 Ω routing, SWD debug, and Uno-compatible headers exposing UART, SPI, I²C, and ADC.</p>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ============ FOOTER (same on every page) ============ -->
+  <!-- ============ CORE COMPETENCIES ============ -->
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <span class="label reveal">Technical skills</span>
+      <h2 class="head reveal">Core competencies</h2>
+      <div class="skill-grid">
+        <div class="skill-col reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+          <h3>PCB &amp; Hardware Design</h3>
+          <p>Schematic capture, multi-layer layout, power tree design, and fabrication output.</p>
+          <div class="pills"><span class="pill">Altium Designer</span><span class="pill">Schematic capture</span><span class="pill">4-layer stackups</span><span class="pill">Buck converters / LDOs</span><span class="pill">Differential pairs</span><span class="pill">ESD protection</span><span class="pill">Gerber files</span></div>
+        </div>
+        <div class="skill-col reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19 5a10 10 0 010 14M5 19A10 10 0 015 5"/></svg></div>
+          <h3>Embedded Systems</h3>
+          <p>Firmware, sensor integration, actuator control, wireless telemetry, and bench testing.</p>
+          <div class="pills"><span class="pill">STM32</span><span class="pill">Arduino</span><span class="pill">C / C++</span><span class="pill">XBee</span><span class="pill">I²C</span><span class="pill">SWD</span><span class="pill">PlatformIO</span><span class="pill">Solenoids / relays / servos</span></div>
+        </div>
+        <div class="skill-col reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+          <h3>Software &amp; Digital Logic</h3>
+          <p>Programming, HDL, and full-stack web development.</p>
+          <div class="pills"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">Verilog</span><span class="pill">JavaScript</span><span class="pill">HTML / CSS</span><span class="pill">Supabase</span><span class="pill">Git</span><span class="pill">Google Cloud</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" style="padding-top:0;">
+    <div class="wrap" style="max-width:860px;">
+      <span class="label reveal">Experience</span>
+      <h2 class="head reveal">Professional experience</h2>
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-when">2026 – Present</div>
+          <h3>Electrical Team Member</h3>
+          <div class="org">NYU Rogue Aerospace · New York, NY</div>
+          <ul>
+            <li>Wire and program ground support equipment: 12 V solenoid valves, relay modules, servos, pressure sensors, and XBee radios.</li>
+            <li>Design transistor driver and receiver circuits on Arduino to sense and control pressure valves.</li>
+            <li>Programmed XBee radios for real-time wireless pressure telemetry to the ground station.</li>
+            <li>Bench-test GSE hardware, validating sensor accuracy, wireless link stability, and end-to-end valve response.</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">Apr – Aug 2024 · Summer 2025</div>
+          <h3>Intern</h3>
+          <div class="org">Idealist · New York, NY</div>
+          <ul>
+            <li>Produced and edited interview and promotional video content for social media.</li>
+            <li>Supported planning and coordination of community events; collaborated with the communications team on digital content.</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">2021 – Aug 2025</div>
+          <h3>Rectory Receptionist</h3>
+          <div class="org">Holy Trinity Church · New York, NY</div>
+          <ul>
+            <li>Managed bilingual (English/Spanish) front-desk communications and supported event scheduling and coordination.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Available for full-time engineering roles</h2>
+          <p>Electrical, hardware, embedded, and test &amp; validation engineering positions beginning after May 2027 graduation. Open to relocation.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:rc4549@nyu.edu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Contact</a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>© <span id="yr"></span> Rosario Campos</span>
+      <span>© <span id="yr"></span> Rosario Campos · Brooklyn, NY</span>
       <span>
-        <!-- ===== EDIT these links ===== -->
         <a href="mailto:rc4549@nyu.edu">Email</a> ·
         <a href="https://github.com/rosariocamposcampos" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </span>
     </div>
   </footer>
 
-  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
   <script src="main.js"></script>
 </body>
 </html>

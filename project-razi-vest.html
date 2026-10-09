@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAZI — Smart Emergency Response Vest — Rosario Campos</title>
+  <meta name="description" content="Wearable emergency-response vest with heart-rate monitoring, automatic inflation, and on-screen alerts.">
+  <meta property="og:title" content="RAZI — Smart Emergency Response Vest — Rosario Campos">
+  <meta property="og:description" content="Wearable emergency-response vest with heart-rate monitoring, automatic inflation, and on-screen alerts.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237053d6'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'%3ERC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="dot"></span>Rosario Campos</a>
+      <button class="nav-toggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       IMAGES FOR THIS PAGE: put files in images/ with the names shown in each
+       data-slot="..." below (any of .jpg .png .jpeg .webp). They appear on their own.
+       ===================================================================== -->
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+
+      <a class="back-link reveal" href="projects.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        All projects
+      </a>
+
+      <div class="banner reveal">
+        <span class="eyebrow" style="color:rgba(255,255,255,.8)">Project 05 · Embedded Systems · Wearables</span>
+        <h1 style="margin-top:8px;">RAZI — Smart Emergency Response Vest</h1>
+        <p>Wearable emergency-response vest with heart-rate monitoring, automatic inflation, and on-screen alerts.</p>
+      </div>
+
+      <div class="detail-meta reveal">
+        <div class="item"><div class="k">Role</div><div class="v">Designer &amp; builder</div></div>
+        <div class="item"><div class="k">Course</div><div class="v">Engineering &amp; Design, NYU</div></div>
+        <div class="item"><div class="k">Tools</div><div class="v">Arduino · C++</div></div>
+        <div class="item"><div class="k">Year</div><div class="v">2022</div></div>
+        <div class="item"><div class="k">Status</div><div class="v">Completed</div></div>
+      </div>
+
+      <div class="highlights reveal">
+        <h3>Highlights</h3>
+        <ul>
+          <li>Designed and built a <strong>wearable vest</strong> with integrated <strong>heart-rate sensing</strong>.</li>
+          <li>Implemented <strong>threshold-based detection</strong> that triggers <strong>automatic inflation</strong> and an <strong>on-screen alert</strong>.</li>
+          <li>Developed the circuit integrating a <strong>motor, heart-rate sensor, and display</strong> on <strong>Arduino</strong>, programmed in <strong>C++</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="detail-prose reveal">
+        <h2>Overview</h2>
+        <p>
+          RAZI is a wearable emergency-response device developed for the Engineering and Design course at NYU. The vest
+          monitors the wearer's heart rate and responds automatically when readings exceed defined thresholds.
+        </p>
+        <h2>System operation</h2>
+        <ol>
+          <li>A <strong>heart-rate sensor</strong> continuously samples the wearer's pulse.</li>
+          <li><strong>Arduino firmware (C++)</strong> compares each reading against defined thresholds.</li>
+          <li>When a threshold is exceeded, the firmware drives a <strong>motor</strong> to inflate the vest.</li>
+          <li>A <strong>display</strong> simultaneously presents an alert.</li>
+        </ol>
+        
+        <figure class="figure">
+          <img data-slot="razi-vest-block" alt="Fig 1 — System block diagram: heart-rate sensor → Arduino (C++ threshold logic) → inflation motor and alert display." loading="lazy">
+          <figcaption class="figcap">Fig 1 — System block diagram: heart-rate sensor → Arduino (C++ threshold logic) → inflation motor and alert display.</figcaption>
+        </figure>
+
+        <h2>Implementation</h2>
+        <p>I developed the circuit integrating the motor, heart-rate sensor, and display, and wrote the C++ firmware for sensor acquisition, threshold detection, and actuation.</p>
+        <h2>Skills applied</h2>
+        <ul>
+          <li>Real-time biometric sensor acquisition and threshold-based control.</li>
+          <li>Motor control from a microcontroller.</li>
+          <li>Prototyping from concept to working wearable device.</li>
+        </ul>
+
+      </div>
+
+      <!-- RELATED LINKS: replace "#" with the real URL. Links left as "#" are hidden automatically. -->
+      <div class="links-box reveal">
+        <h3>Related links</h3>
+        <a href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg> Demo video</a>
+      </div>
+
+      <div class="pn-nav">
+        <a href="project-closet.html"><span class="k">← Previous</span><strong>Closet Web App</strong></a>
+        <a class="next" href="project-loom.html"><span class="k">Next →</span><strong>Loom Project Manager</strong></a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Available for full-time engineering roles</h2>
+          <p>Electrical, hardware, embedded, and test &amp; validation engineering positions beginning after May 2027 graduation. Open to relocation.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:rc4549@nyu.edu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Contact</a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="yr"></span> Rosario Campos · Brooklyn, NY</span>
+      <span>
+        <a href="mailto:rc4549@nyu.edu">Email</a> ·
+        <a href="https://github.com/rosariocamposcampos" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

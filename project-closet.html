@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Closet — Wardrobe Catalog &amp; Outfit Generator — Rosario Campos</title>
+  <meta name="description" content="Wardrobe catalog and outfit generator with occasion- and weather-aware recommendations, user accounts, and cross-device sync through Supabase.">
+  <meta property="og:title" content="Closet — Wardrobe Catalog &amp; Outfit Generator — Rosario Campos">
+  <meta property="og:description" content="Wardrobe catalog and outfit generator with occasion- and weather-aware recommendations, user accounts, and cross-device sync through Supabase.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237053d6'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'%3ERC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="dot"></span>Rosario Campos</a>
+      <button class="nav-toggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       IMAGES FOR THIS PAGE: put files in images/ with the names shown in each
+       data-slot="..." below (any of .jpg .png .jpeg .webp). They appear on their own.
+       ===================================================================== -->
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+
+      <a class="back-link reveal" href="projects.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        All projects
+      </a>
+
+      <div class="banner reveal">
+        <span class="eyebrow" style="color:rgba(255,255,255,.8)">Project 04 · Full-Stack Web Development</span>
+        <h1 style="margin-top:8px;">Closet — Wardrobe Catalog &amp; Outfit Generator</h1>
+        <p>Wardrobe catalog and outfit generator with occasion- and weather-aware recommendations, user accounts, and cross-device sync through Supabase.</p>
+      </div>
+
+      <div class="detail-meta reveal">
+        <div class="item"><div class="k">Role</div><div class="v">Designer &amp; developer</div></div>
+        <div class="item"><div class="k">Stack</div><div class="v">HTML · CSS · JavaScript · Supabase</div></div>
+        <div class="item"><div class="k">Hosting</div><div class="v">GitHub Pages</div></div>
+        <div class="item"><div class="k">Status</div><div class="v">Live</div></div>
+      </div>
+
+      <div class="highlights reveal">
+        <h3>Highlights</h3>
+        <ul>
+          <li>Designed and developed a full-stack <strong>wardrobe catalog and outfit generator</strong> web application.</li>
+          <li><strong>Catalog</strong> with item upload, <strong>search</strong>, <strong>sorting</strong>, and filtering by <strong>category and color</strong>.</li>
+          <li><strong>Rule-based outfit generator</strong> driven by <strong>occasion, weather condition, and temperature</strong> (°F/°C, manual or location-based), with planning modes for today, the week, or a trip.</li>
+          <li><strong>Explainable recommendations</strong>: every outfit includes the reasons it was chosen.</li>
+          <li><strong>Taste personalization</strong> from Pinterest inspiration pins, outfit photos, and wear history; liked outfits and a wear journal.</li>
+          <li><strong>Supabase</strong> integration for <strong>user authentication</strong> and <strong>cloud data storage</strong> with <strong>cross-device sync</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="detail-prose reveal">
+        <h2>Overview</h2>
+        <p>
+          Closet is a web application I designed and developed for cataloging a wardrobe and generating outfits. Users
+          add their clothing to a browsable catalog, then generate outfits for a specific occasion and weather. The
+          front end is built in <strong>HTML, CSS, and JavaScript</strong> and hosted on <strong>GitHub Pages</strong>; user
+          accounts and data are stored in <strong>Supabase</strong>.
+        </p>
+        
+        <figure class="figure">
+          <img data-slot="closet-catalog" alt="Fig 1 — Catalog: search, sorting, category and color filters, and the inspiration prompt." loading="lazy">
+          <figcaption class="figcap">Fig 1 — Catalog: search, sorting, category and color filters, and the inspiration prompt.</figcaption>
+        </figure>
+
+        <h2>Features</h2>
+        
+        <table class="spec">
+            <tr><th>Catalog</th><td>Add, search, and sort clothing; filter by category (outerwear, tops, sweaters, dresses, jeans) and color</td></tr>
+            <tr><th>Outfit generator</th><td>Rule-based outfits by occasion (university, work, networking, date night, events) and weather</td></tr>
+            <tr><th>Weather input</th><td>Condition (sunny, cloudy, rainy, windy, snowy) and temperature in °F or °C, set manually or from location</td></tr>
+            <tr><th>Planning modes</th><td>Today, My week, and A trip</td></tr>
+            <tr><th>Explanations</th><td>Each outfit lists the reasons it was selected (warmth, formality, palette)</td></tr>
+            <tr><th>Personalization</th><td>Optional "style from my taste" weighting from Pinterest pins, outfit photos, and most-worn pieces</td></tr>
+            <tr><th>Tracking</th><td>"Wore this today" journal and liked outfits</td></tr>
+            <tr><th>Accounts &amp; sync</th><td>Supabase authentication and cloud storage, synced across devices</td></tr>
+        </table>
+
+        <h2>Outfit generation</h2>
+        <p>
+          The generator uses <strong>deterministic, rule-based matching</strong> rather than a machine-learning model. Given the
+          occasion, weather condition, and temperature, it selects pieces that satisfy warmth, formality, and color
+          rules, then names the outfit and lists why each choice fits. For example, a 59°F sunny day at
+          university produced a "street neutrals" look, with the leather jacket selected for warmth and a neutral
+          palette for the setting. Because the logic is explicit, every recommendation is traceable and the rules are
+          straightforward to tune.
+        </p>
+        
+        <figure class="figure">
+          <img data-slot="closet-generator" alt="Fig 2 — Outfit generator: occasion, weather, and temperature inputs, the generated outfit, and its explanation." loading="lazy">
+          <figcaption class="figcap">Fig 2 — Outfit generator: occasion, weather, and temperature inputs, the generated outfit, and its explanation.</figcaption>
+        </figure>
+
+        <h2>Backend and data</h2>
+        <p>
+          The first version stored data locally in the browser. To make the closet available on any device without
+          manual export and import, I migrated persistence to <strong>Supabase</strong>, which provides
+          <strong>user authentication</strong> and a <strong>hosted cloud database</strong>. Each user's catalog, outfits, journal, and
+          likes now <strong>sync automatically across devices</strong>.
+        </p>
+
+        <h2>Interface design</h2>
+        <p>
+          The interface uses an olive-and-neutral palette, an editorial serif for headings, and arched item cards,
+          with a persistent sidebar for Closet, Outfits, Journal, Inspiration, and Liked.
+        </p>
+
+        <h2>Skills applied</h2>
+        <ul>
+          <li>Integrating authentication and a cloud database (Supabase) into a static web application.</li>
+          <li>Data modeling and cross-device synchronization.</li>
+          <li>Designing rule-based recommendation logic with human-readable explanations.</li>
+          <li>Search, sort, and multi-filter UI in plain JavaScript.</li>
+          <li>UI/UX design for a consumer-facing product.</li>
+        </ul>
+
+      </div>
+
+      <!-- RELATED LINKS: replace "#" with the real URL. Links left as "#" are hidden automatically. -->
+      <div class="links-box reveal">
+        <h3>Related links</h3>
+        <a href="https://rosariocamposcampos.github.io/Closet/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg> Live app</a>
+        <a href="https://github.com/rosariocamposcampos/Closet" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0019.91 4a5.07 5.07 0 00-.09-3.77S18.73-.13 16 1.7a13.38 13.38 0 00-7 0C6.27-.13 5.18.23 5.18.23A5.07 5.07 0 005.09 4 5.44 5.44 0 003.5 7.77c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 17.13V21"/></svg> Source code</a>
+      </div>
+
+      <div class="pn-nav">
+        <a href="project-stm32-dev-board.html"><span class="k">← Previous</span><strong>NYUno STM32 Development Board</strong></a>
+        <a class="next" href="project-razi-vest.html"><span class="k">Next →</span><strong>RAZI Smart Emergency Vest</strong></a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Available for full-time engineering roles</h2>
+          <p>Electrical, hardware, embedded, and test &amp; validation engineering positions beginning after May 2027 graduation. Open to relocation.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:rc4549@nyu.edu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Contact</a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="yr"></span> Rosario Campos · Brooklyn, NY</span>
+      <span>
+        <a href="mailto:rc4549@nyu.edu">Email</a> ·
+        <a href="https://github.com/rosariocamposcampos" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

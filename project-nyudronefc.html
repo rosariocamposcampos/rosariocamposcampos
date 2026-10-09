@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYUDroneFC — Quadcopter Flight Controller PCB — Rosario Campos</title>
+  <meta name="description" content="4-layer STM32F405-based flight controller PCB. Project lead for schematic capture, power architecture, layout, and routing.">
+  <meta property="og:title" content="NYUDroneFC — Quadcopter Flight Controller PCB — Rosario Campos">
+  <meta property="og:description" content="4-layer STM32F405-based flight controller PCB. Project lead for schematic capture, power architecture, layout, and routing.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237053d6'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'%3ERC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="dot"></span>Rosario Campos</a>
+      <button class="nav-toggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       IMAGES FOR THIS PAGE: put files in images/ with the names shown in each
+       data-slot="..." below (any of .jpg .png .jpeg .webp). They appear on their own.
+       ===================================================================== -->
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+
+      <a class="back-link reveal" href="projects.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        All projects
+      </a>
+
+      <div class="banner reveal">
+        <span class="eyebrow" style="color:rgba(255,255,255,.8)">Project 01 · PCB Design</span>
+        <h1 style="margin-top:8px;">NYUDroneFC — Quadcopter Flight Controller PCB</h1>
+        <p>4-layer STM32F405-based flight controller PCB. Project lead for schematic capture, power architecture, layout, and routing.</p>
+      </div>
+
+      <div class="detail-meta reveal">
+        <div class="item"><div class="k">Role</div><div class="v">Project lead · 3-person team</div></div>
+        <div class="item"><div class="k">Course</div><div class="v">ECE-UY 4423, NYU Tandon</div></div>
+        <div class="item"><div class="k">Tools</div><div class="v">Altium Designer · JLCPCB</div></div>
+        <div class="item"><div class="k">Board</div><div class="v">4-layer · Rev R1</div></div>
+        <div class="item"><div class="k">Status</div><div class="v">Layout complete</div></div>
+      </div>
+
+      <div class="highlights reveal">
+        <h3>Highlights</h3>
+        <ul>
+          <li>Led schematic capture and PCB layout for a <strong>4-layer STM32F405 (ARM Cortex-M4) flight controller</strong>.</li>
+          <li>Designed the <strong>power tree</strong>: 24 V LiPo → 5 V via <strong>LMR51450 synchronous buck converter</strong> → 3.3 V via <strong>LM3940 LDO</strong>.</li>
+          <li>Implemented <strong>reverse-polarity protection</strong> with back-to-back <strong>AONR21357 P-channel MOSFETs</strong>, <strong>TVS protection</strong>, and <strong>TPS2113 USB/battery power multiplexing</strong>.</li>
+          <li>Integrated an <strong>LSM6DSV 6-axis IMU</strong>, <strong>M24C64 EEPROM</strong>, and <strong>INA226 power monitor</strong> with a <strong>Kelvin-connected 2 mΩ shunt</strong> across <strong>three independent I²C buses</strong>.</li>
+          <li>Routed <strong>90 Ω differential-pair USB</strong> on a JLCPCB 4-layer stackup; completed polygon pours and silkscreen.</li>
+          <li>Structured a <strong>multi-page hierarchical schematic</strong> with global net labels for parallel team development.</li>
+        </ul>
+      </div>
+
+      <div class="detail-prose reveal">
+        <h2>Overview</h2>
+        <p>
+          NYUDroneFC R1 is a quadcopter flight controller and educational development board designed for
+          <strong>ECE-UY 4423: PCB Design for Embedded Systems</strong> at NYU Tandon School of Engineering. The board was
+          developed by a three-person team (Rosario Campos, Asfaq Fahim, Soyeon Park). As project lead, I directed the
+          schematic architecture, power design, component integration, PCB layout, and routing in
+          <strong>Altium Designer</strong>, targeting a <strong>4-layer JLCPCB stackup</strong>. The schematic spans six sheets.
+        </p>
+        <p>
+          The design combines a high-current battery input, switching and linear regulation, precision current sensing,
+          inertial sensing, and high-speed USB on a single compact board, which makes power integrity, component
+          placement, and signal routing the primary engineering constraints. The board provides four motor power
+          outputs (J8–J11), four PWM headers, a radio header, SWD, and USB-C.
+        </p>
+        
+        <figure class="figure">
+          <img data-slot="nyudronefc-3d" alt="Fig 1 — 3D render of NYUDroneFC R1 in Altium Designer." loading="lazy">
+          <figcaption class="figcap">Fig 1 — 3D render of NYUDroneFC R1 in Altium Designer.</figcaption>
+        </figure>
+
+        <h2>Specifications</h2>
+        
+        <table class="spec">
+            <tr><th>Microcontroller</th><td>STM32F405RGT7 (ARM Cortex-M4, LQFP64)</td></tr>
+            <tr><th>PCB</th><td>4-layer, JLCPCB stackup · Rev R1</td></tr>
+            <tr><th>Input power</th><td>24 V LiPo via XT30 connector, or 5 V USB-C</td></tr>
+            <tr><th>5 V rail</th><td>LMR51450 synchronous buck converter</td></tr>
+            <tr><th>3.3 V rail</th><td>LM3940 3.3 V low-dropout regulator (LDO)</td></tr>
+            <tr><th>Power path</th><td>TPS2113 automatic USB / battery power multiplexer</td></tr>
+            <tr><th>Protection</th><td>Back-to-back AONR21357 P-MOSFETs with BZT52C15S Zener gate clamp · TVS diode · USB ESD protection</td></tr>
+            <tr><th>Inertial sensing</th><td>LSM6DSV 6-axis IMU (accelerometer + gyroscope)</td></tr>
+            <tr><th>Non-volatile memory</th><td>M24C64 64-Kbit I²C EEPROM</td></tr>
+            <tr><th>Power monitoring</th><td>INA226 on the 24 V motor bus, Kelvin-connected 2 mΩ shunt</td></tr>
+            <tr><th>Communication</th><td>Three independent I²C buses</td></tr>
+            <tr><th>USB</th><td>USB-C, 90 Ω differential pair</td></tr>
+            <tr><th>Clock</th><td>External crystal oscillator (Y1)</td></tr>
+            <tr><th>Debug</th><td>SWD via 4-pin Molex connector (P1)</td></tr>
+            <tr><th>I/O</th><td>4 motor outputs (J8–J11) · 4 PWM headers · radio header · reset &amp; BOOT buttons · status LED</td></tr>
+        </table>
+
+        <h2>Power architecture</h2>
+        <p>The power tree was designed first, as every downstream subsystem depends on it.</p>
+        <ul>
+          <li><strong>Input protection.</strong> The XT30 battery input passes through back-to-back <strong>AONR21357 P-channel MOSFETs</strong> with a <strong>BZT52C15S Zener</strong> clamping the gate voltage, providing reverse-polarity protection. A TVS diode and bulk capacitance follow on the 24 V rail.</li>
+          <li><strong>24 V → 5 V: LMR51450 synchronous buck converter.</strong> Switching regulation for the large step-down from battery voltage, with a 5.6 µH inductor and a 100 kΩ / 19.1 kΩ feedback divider setting the output.</li>
+          <li><strong>5 V → 3.3 V: LM3940 LDO.</strong> Linear post-regulation provides a low-noise 3V3_MCU rail for the microcontroller and sensors.</li>
+          <li><strong>TPS2113 power multiplexer.</strong> Automatically selects between 5V_USB (bench operation) and 5V_Buck (battery operation) to produce 5V_System, without back-feeding either source.</li>
+        </ul>
+        
+        <figure class="figure">
+          <img data-slot="nyudronefc-power-tree" alt="Fig 2 — Power tree, drawn from the power schematic: 24 V input → protection → LMR51450 buck → TPS2113 mux → LM3940 LDO, with INA226 monitoring on the motor bus." loading="lazy">
+          <figcaption class="figcap">Fig 2 — Power tree, drawn from the power schematic: 24 V input → protection → LMR51450 buck → TPS2113 mux → LM3940 LDO, with INA226 monitoring on the motor bus.</figcaption>
+        </figure>
+
+        <h2>Sensor and peripheral integration</h2>
+        <ul>
+          <li><strong>LSM6DSV IMU</strong> for attitude sensing (3-axis accelerometer and 3-axis gyroscope).</li>
+          <li><strong>M24C64 EEPROM</strong> for persistent configuration and calibration data.</li>
+          <li><strong>INA226 power monitor</strong> for battery current and power measurement.</li>
+        </ul>
+        <p>
+          Peripherals are distributed across <strong>three independent I²C buses</strong> with 2.2 kΩ pull-ups. The INA226 sits on
+          the <strong>24 V motor bus</strong>, measuring current through a <strong>2 mΩ shunt resistor using Kelvin (4-wire) connections</strong>.
+          The sense lines are routed directly from the shunt pads through series filter resistors, so trace resistance
+          is excluded from the measurement.
+        </p>
+
+        <h2>Schematic architecture</h2>
+        <p>
+          The schematic is organized as a <strong>multi-page design</strong> (power, MCU, sensors, connectors) linked by
+          <strong>global net labels</strong>, enabling team members to develop subsystems in parallel while keeping each sheet readable.
+        </p>
+        
+        <div class="gallery">
+        <figure class="figure">
+          <img data-slot="nyudronefc-schematic-power" alt="Fig 3 — Power schematic: reverse-polarity protection, LMR51450 buck, TPS2113 mux, LM3940 LDO, and INA226 monitor." loading="lazy">
+          <figcaption class="figcap">Fig 3 — Power schematic: reverse-polarity protection, LMR51450 buck, TPS2113 mux, LM3940 LDO, and INA226 monitor.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img data-slot="nyudronefc-schematic-mcu" alt="Fig 4 — MCU schematic: STM32F405RGT7, SWD, crystal, reset/BOOT, I²C pull-ups, and decoupling." loading="lazy">
+          <figcaption class="figcap">Fig 4 — MCU schematic: STM32F405RGT7, SWD, crystal, reset/BOOT, I²C pull-ups, and decoupling.</figcaption>
+        </figure>
+        </div>
+
+        <h2>PCB layout and routing</h2>
+        <ol>
+          <li><strong>Component placement</strong> of regulators, MCU, IMU, and connectors prior to routing.</li>
+          <li><strong>Polygon pours</strong> with <strong>via stitching</strong> for ground and power distribution to provide low-impedance return paths.</li>
+          <li><strong>90 Ω differential-pair routing</strong> for USB, with trace width and spacing matched to the manufacturer stackup.</li>
+          <li><strong>Signal routing</strong> for I²C, SWD debug, and power distribution.</li>
+          <li><strong>Silkscreen labeling</strong> of connectors and test points to support board bring-up and debugging.</li>
+        </ol>
+        
+        <div class="gallery">
+        <figure class="figure">
+          <img data-slot="nyudronefc-layout" alt="Fig 5 — Top-layer PCB layout with ground pour and via stitching." loading="lazy">
+          <figcaption class="figcap">Fig 5 — Top-layer PCB layout with ground pour and via stitching.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img data-slot="nyudronefc-usb-diffpair" alt="Fig 6 — USB-C (J1) differential pair with ESD protection (U2), and SWD routing to P1." loading="lazy">
+          <figcaption class="figcap">Fig 6 — USB-C (J1) differential pair with ESD protection (U2), and SWD routing to P1.</figcaption>
+        </figure>
+        </div>
+
+        <p>
+          The STM32 support circuitry (crystal oscillator, reset/boot, SWD, decoupling) is carried over from my
+          <a href="project-stm32-dev-board.html">STM32 development board</a>, which served as the reference platform for this design.
+        </p>
+
+        <h2>Skills applied</h2>
+        <ul>
+          <li>Power tree design: buck converter and LDO selection, power path management, input protection.</li>
+          <li>Controlled-impedance differential-pair routing and stackup-aware layout.</li>
+          <li>Precision current sensing with Kelvin shunt connections.</li>
+          <li>Multi-page schematic organization for team-based hardware development.</li>
+        </ul>
+
+      </div>
+
+      <!-- RELATED LINKS: replace "#" with the real URL. Links left as "#" are hidden automatically. -->
+      <div class="links-box reveal">
+        <h3>Related links</h3>
+        <a href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0019.91 4a5.07 5.07 0 00-.09-3.77S18.73-.13 16 1.7a13.38 13.38 0 00-7 0C6.27-.13 5.18.23 5.18.23A5.07 5.07 0 005.09 4 5.44 5.44 0 003.5 7.77c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 17.13V21"/></svg> Design files (GitHub)</a>
+      </div>
+
+      <div class="pn-nav">
+        <span></span>
+        <a class="next" href="project-rogue-gse.html"><span class="k">Next →</span><strong>Rogue Aerospace GSE</strong></a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Available for full-time engineering roles</h2>
+          <p>Electrical, hardware, embedded, and test &amp; validation engineering positions beginning after May 2027 graduation. Open to relocation.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:rc4549@nyu.edu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Contact</a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="yr"></span> Rosario Campos · Brooklyn, NY</span>
+      <span>
+        <a href="mailto:rc4549@nyu.edu">Email</a> ·
+        <a href="https://github.com/rosariocamposcampos" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

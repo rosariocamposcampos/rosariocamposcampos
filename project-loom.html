@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loom — Project Management Web App — Rosario Campos</title>
+  <meta name="description" content="Project-management web application with a KPI dashboard, a task-linked calendar, and project-level progress tracking.">
+  <meta property="og:title" content="Loom — Project Management Web App — Rosario Campos">
+  <meta property="og:description" content="Project-management web application with a KPI dashboard, a task-linked calendar, and project-level progress tracking.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237053d6'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'%3ERC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="dot"></span>Rosario Campos</a>
+      <button class="nav-toggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       IMAGES FOR THIS PAGE: put files in images/ with the names shown in each
+       data-slot="..." below (any of .jpg .png .jpeg .webp). They appear on their own.
+       ===================================================================== -->
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+
+      <a class="back-link reveal" href="projects.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        All projects
+      </a>
+
+      <div class="banner reveal">
+        <span class="eyebrow" style="color:rgba(255,255,255,.8)">Project 06 · Web Development</span>
+        <h1 style="margin-top:8px;">Loom — Project Management Web App</h1>
+        <p>Project-management web application with a KPI dashboard, a task-linked calendar, and project-level progress tracking.</p>
+      </div>
+
+      <div class="detail-meta reveal">
+        <div class="item"><div class="k">Role</div><div class="v">Designer &amp; developer</div></div>
+        <div class="item"><div class="k">Stack</div><div class="v">HTML · CSS · JavaScript</div></div>
+        <div class="item"><div class="k">Hosting</div><div class="v">GitHub Pages</div></div>
+        <div class="item"><div class="k">Status</div><div class="v">Live · in daily use</div></div>
+      </div>
+
+      <div class="highlights reveal">
+        <h3>Highlights</h3>
+        <ul>
+          <li>Designed and built a <strong>project-management web application</strong> in <strong>HTML, CSS, and JavaScript</strong> with no framework dependencies.</li>
+          <li><strong>Dashboard</strong> with live KPIs (active projects, due this week, overdue, completion rate), an upcoming-deadlines feed, and per-project <strong>progress bars</strong>.</li>
+          <li><strong>Bidirectional calendar-to-project linking</strong>: tasks appear on a month-view calendar color-coded by project, and completed items are struck through automatically.</li>
+          <li>Project pages with <strong>tasks, subtasks, due dates, completion tracking</strong>, and attached <strong>links and images</strong>.</li>
+          <li>Deployed on <strong>GitHub Pages</strong>; used daily to manage coursework, applications, and personal projects.</li>
+        </ul>
+      </div>
+
+      <div class="detail-prose reveal">
+        <h2>Overview</h2>
+        <p>
+          Loom is a project-management application I designed and developed to track coursework, job applications,
+          and personal projects in one place. It is built in <strong>HTML, CSS, and JavaScript</strong> without external
+          frameworks and deployed on <strong>GitHub Pages</strong>. I use it daily.
+        </p>
+        
+        <figure class="figure">
+          <img data-slot="loom-home" alt="Fig 1 — Dashboard: KPI cards, upcoming deadlines, and per-project progress." loading="lazy">
+          <figcaption class="figcap">Fig 1 — Dashboard: KPI cards, upcoming deadlines, and per-project progress.</figcaption>
+        </figure>
+
+        <h2>Features</h2>
+        
+        <table class="spec">
+            <tr><th>Dashboard</th><td>KPI cards for active projects, tasks due this week, overdue items, and overall completion rate</td></tr>
+            <tr><th>Up next</th><td>Chronological feed of upcoming deadlines tagged by project</td></tr>
+            <tr><th>Progress tracking</th><td>Per-project progress bars with completed / total task counts</td></tr>
+            <tr><th>Calendar</th><td>Month-view grid of every due date, color-coded by project; completed tasks struck through</td></tr>
+            <tr><th>Projects</th><td>Tasks with subtasks, due dates, edit/delete, and attached links and images</td></tr>
+            <tr><th>Navigation</th><td>Sidebar (Home, Calendar, Projects, Tasks, Analytics, Settings) plus top navigation</td></tr>
+            <tr><th>Accounts</th><td>User sign-in</td></tr>
+        </table>
+
+        <h2>Bidirectional calendar-to-project linking</h2>
+        <p>
+          Every task with a due date appears on the calendar in its project's color, and each calendar entry links back
+          to its project. Completing a task in a project updates the calendar, the dashboard KPIs, and the project's
+          progress bar together, so all three views stay consistent from a single data model.
+        </p>
+        
+        <figure class="figure">
+          <img data-slot="loom-calendar" alt="Fig 2 — Calendar: all due dates in one month grid, color-coded by project." loading="lazy">
+          <figcaption class="figcap">Fig 2 — Calendar: all due dates in one month grid, color-coded by project.</figcaption>
+        </figure>
+
+        <h2>Project view</h2>
+        <p>
+          Each project page shows overall progress, its task list with nested <strong>subtasks</strong> and due dates, and side
+          panels for related <strong>links</strong> and <strong>images</strong>.
+        </p>
+        
+        <figure class="figure">
+          <img data-slot="loom-project" alt="Fig 3 — Project view: progress, tasks with subtasks, links, and images." loading="lazy">
+          <figcaption class="figcap">Fig 3 — Project view: progress, tasks with subtasks, links, and images.</figcaption>
+        </figure>
+
+        <h2>Interface design</h2>
+        <p>
+          The interface uses a navy-and-indigo palette, serif typography, and a <strong>color-coded category system</strong> that
+          carries through the dashboard, calendar, and project pages, so each project is recognizable at a glance.
+        </p>
+
+        <h2>Skills applied</h2>
+        <ul>
+          <li>Designing a shared data model that keeps multiple views (dashboard, calendar, projects) in sync.</li>
+          <li>Building interactive UI components in plain JavaScript.</li>
+          <li>UI/UX design: information hierarchy, color systems, and navigation.</li>
+          <li>Static deployment with GitHub Pages.</li>
+        </ul>
+
+      </div>
+
+      <!-- RELATED LINKS: replace "#" with the real URL. Links left as "#" are hidden automatically. -->
+      <div class="links-box reveal">
+        <h3>Related links</h3>
+        <a href="https://rosariocamposcampos.github.io/Loom/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg> Live app</a>
+        <a href="https://github.com/rosariocamposcampos/Loom" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0019.91 4a5.07 5.07 0 00-.09-3.77S18.73-.13 16 1.7a13.38 13.38 0 00-7 0C6.27-.13 5.18.23 5.18.23A5.07 5.07 0 005.09 4 5.44 5.44 0 003.5 7.77c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 17.13V21"/></svg> Source code</a>
+      </div>
+
+      <div class="pn-nav">
+        <a href="project-razi-vest.html"><span class="k">← Previous</span><strong>RAZI Smart Emergency Vest</strong></a>
+        <a class="next" href="project-portfolio-website.html"><span class="k">Next →</span><strong>Portfolio Website</strong></a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Available for full-time engineering roles</h2>
+          <p>Electrical, hardware, embedded, and test &amp; validation engineering positions beginning after May 2027 graduation. Open to relocation.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:rc4549@nyu.edu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Contact</a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="yr"></span> Rosario Campos · Brooklyn, NY</span>
+      <span>
+        <a href="mailto:rc4549@nyu.edu">Email</a> ·
+        <a href="https://github.com/rosariocamposcampos" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

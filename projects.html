@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Rosario Campos</title>
-  <meta name="description" content="A collection of engineering, software, and design projects.">
+  <meta name="description" content="PCB design, embedded systems, ground support equipment, and web development projects by Rosario Campos, Computer Engineering, NYU Tandon.">
+  <meta property="og:title" content="Projects — Rosario Campos">
+  <meta property="og:description" content="PCB design, embedded systems, ground support equipment, and web development projects by Rosario Campos, Computer Engineering, NYU Tandon.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237053d6'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'%3ERC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,6 +23,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
       </ul>
     </div>
   </nav>
@@ -26,127 +31,151 @@
   <section class="section">
     <div class="wrap">
 
-      <!-- ============ "Projects" BANNER (from your sketch) ============ -->
       <div class="banner reveal">
-        <h1>Projects</h1>
-        <p>Everything I'm building &mdash; circuits, code, and design. Each card links to a full write-up with the process behind it.</p>
+        <span class="eyebrow" style="color:rgba(255,255,255,.8)">Portfolio</span>
+        <h1 style="margin-top:8px;">Projects</h1>
+        <p>PCB design, embedded systems, rocket ground support equipment, and web applications. Each project includes specifications, design decisions, and implementation details.</p>
       </div>
 
-      <!-- ============ PROJECT GRID ============
-           TO ADD A PROJECT: copy one <a class="card">…</a> block, paste it,
-           and edit the number, tags, title, synopsis, image, and href.
-           - href points to that project's detail page
-           - to add a thumbnail: drop an image in images/ and swap the
-             <div class="placeholder"> for <img src="images/your-file.jpg" alt="">
-      -->
-      <div class="proj-grid">
+      <div class="filters reveal">
+        <button class="filter on" data-filter="all">All</button>
+        <button class="filter" data-filter="hardware">Hardware</button>
+        <button class="filter" data-filter="pcb">PCB Design</button>
+        <button class="filter" data-filter="embedded">Embedded Systems</button>
+        <button class="filter" data-filter="software">Software &amp; Web</button>
+      </div>
 
-        <!-- ---------- PROJECT 01 — real ---------- -->
-        <a class="card reveal" id="project-01" href="project-portfolio-website.html">
+      <!-- Thumbnails: put images/<project>-thumb.jpg in the images folder. -->
+      <div class="proj-grid">
+        <a class="card reveal" id="nyudronefc" href="project-nyudronefc.html" data-cats="hardware pcb embedded">
           <div class="card-thumb">
-            <div class="placeholder">[ thumbnail ]<br>images/portfolio.jpg</div>
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg></div>
+            <img data-slot="nyudronefc-thumb" alt="NYUDroneFC — Quadcopter Flight Controller PCB" style="position:relative">
+            <div class="card-tags"><span class="tag">PCB</span><span class="tag">Altium</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><span class="num">Project 01 · PCB Design</span><span class="status done">Layout complete</span></div>
+            <h3>NYUDroneFC — Quadcopter Flight Controller PCB</h3>
+            <p>4-layer STM32F405 flight controller PCB designed in Altium Designer. Project lead for schematic capture and layout: 24 V-to-3.3 V power tree, IMU, EEPROM, INA226 power monitoring, three I²C buses, and 90 Ω differential USB.</p>
+            <div class="card-skills">Altium Designer · 4-layer stackup · power tree design · controlled impedance · I²C</div>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card reveal" id="rogue-gse" href="project-rogue-gse.html" data-cats="hardware embedded">
+          <div class="card-thumb">
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19 5a10 10 0 010 14M5 19A10 10 0 015 5"/></svg></div>
+            <img data-slot="rogue-gse-thumb" alt="Ground Support Equipment (GSE) — NYU Rogue Aerospace" style="position:relative">
+            <div class="card-tags"><span class="tag">GSE</span><span class="tag">Embedded</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><span class="num">Project 02 · Embedded Systems · Rocketry</span><span class="status wip">Ongoing</span></div>
+            <h3>Ground Support Equipment (GSE) — NYU Rogue Aerospace</h3>
+            <p>Wiring and firmware for rocket ground support equipment: Arduino-controlled relay modules switching 12 V solenoid valves, servos, pressure sensors, and XBee wireless command and telemetry. Bench-tested for sensor accuracy, link stability, and end-to-end valve response.</p>
+            <div class="card-skills">Arduino · C/C++ · XBee · relays · 12 V solenoid valves · servos · pressure sensors · bench testing</div>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card reveal" id="stm32-dev-board" href="project-stm32-dev-board.html" data-cats="hardware pcb embedded">
+          <div class="card-thumb">
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M5 8h2M5 11h2M5 14h2M17 8h2M17 11h2M17 14h2M12 4.5V9M12 15v4.5"/></svg></div>
+            <img data-slot="stm32-dev-board-thumb" alt="NYUno — STM32 Development Board" style="position:relative">
+            <div class="card-tags"><span class="tag">PCB</span><span class="tag">STM32</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><span class="num">Project 03 · PCB Design</span><span class="status done">Design complete</span></div>
+            <h3>NYUno — STM32 Development Board</h3>
+            <p>Independently designed STM32 development board in the Arduino Uno form factor. 6–36 V input with LMR51450 buck and LM3940 LDO, TPS2113 power multiplexing, protected USB-C with 90 Ω routing, SWD debug, and Uno-compatible headers exposing UART, SPI, I²C, and ADC.</p>
+            <div class="card-skills">Altium Designer · STM32 · USB-C · power design · ESD protection · Arduino Uno R3 pinout</div>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card reveal" id="closet" href="project-closet.html" data-cats="software">
+          <div class="card-thumb">
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 7a2 2 0 112-2c0 1.2-2 1.6-2 3.2v.8l9 6.5a1.5 1.5 0 01-.9 2.7H3.9A1.5 1.5 0 013 15.5L12 9"/></svg></div>
+            <img data-slot="closet-thumb" alt="Closet — Wardrobe Catalog &amp;amp; Outfit Generator" style="position:relative">
+            <div class="card-tags"><span class="tag">Web App</span><span class="tag">Supabase</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><span class="num">Project 04 · Full-Stack Web Development</span><span class="status done">Live</span></div>
+            <h3>Closet — Wardrobe Catalog &amp; Outfit Generator</h3>
+            <p>Web app for cataloging a wardrobe and generating outfits by occasion, weather, and temperature with rule-based matching and explainable recommendations. Supabase authentication and cloud storage sync the closet across devices.</p>
+            <div class="card-skills">JavaScript · HTML/CSS · Supabase · authentication · cloud database · rule-based logic · UI/UX</div>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card reveal" id="razi-vest" href="project-razi-vest.html" data-cats="hardware embedded">
+          <div class="card-thumb">
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 000-7.8z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></svg></div>
+            <img data-slot="razi-vest-thumb" alt="RAZI — Smart Emergency Response Vest" style="position:relative">
+            <div class="card-tags"><span class="tag">Arduino</span><span class="tag">Wearable</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><span class="num">Project 05 · Embedded Systems · Wearables</span><span class="status done">Completed</span></div>
+            <h3>RAZI — Smart Emergency Response Vest</h3>
+            <p>Wearable vest with heart-rate monitoring that triggers automatic inflation and an on-screen alert at elevated thresholds. Arduino-based circuit integrating a motor, heart-rate sensor, and display, programmed in C++.</p>
+            <div class="card-skills">Arduino · C++ · biometric sensing · motor control · prototyping</div>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card reveal" id="loom" href="project-loom.html" data-cats="software">
+          <div class="card-thumb">
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></div>
+            <img data-slot="loom-thumb" alt="Loom — Project Management Web App" style="position:relative">
+            <div class="card-tags"><span class="tag">Web App</span><span class="tag">JavaScript</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><span class="num">Project 06 · Web Development</span><span class="status done">Live</span></div>
+            <h3>Loom — Project Management Web App</h3>
+            <p>Project-management web app with a KPI dashboard, a month-view calendar linked to project tasks, color-coded categories, progress tracking, and subtasks. Built in HTML, CSS, and JavaScript and deployed on GitHub Pages.</p>
+            <div class="card-skills">JavaScript · HTML/CSS · UI/UX design · data modeling · GitHub Pages</div>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card reveal" id="portfolio-website" href="project-portfolio-website.html" data-cats="software">
+          <div class="card-thumb">
+            <div class="thumb-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01M9 13l-2 2 2 2M15 13l2 2-2 2M13 12l-2 6"/></svg></div>
+            <img data-slot="portfolio-website-thumb" alt="Portfolio Website" style="position:relative">
             <div class="card-tags"><span class="tag">Web Dev</span><span class="tag">HTML/CSS</span></div>
           </div>
           <div class="card-body">
-            <span class="num">PROJECT 01</span>
+            <div class="meta-row"><span class="num">Project 07 · Web Development</span><span class="status done">Live</span></div>
             <h3>Portfolio Website</h3>
-            <p>This very site &mdash; a hand-built, responsive portfolio to host and explain every project, deployed for free on GitHub Pages.</p>
-            <span class="card-cta">Read more
-              <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <p>Hand-coded, responsive multi-page portfolio built with HTML, CSS, and JavaScript, featuring automatic image loading, project filtering, and a lightbox viewer. Hosted on GitHub Pages.</p>
+            <div class="card-skills">HTML · CSS · JavaScript · responsive design · GitHub Pages</div>
+            <span class="card-cta">View project <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
+      </div>
+    </div>
+  </section>
 
-        <!-- ---------- PROJECT 02 — placeholder ---------- -->
-        <a class="card reveal" id="project-02" href="project-template.html">
-          <div class="card-thumb">
-            <div class="placeholder">[ thumbnail ]</div>
-            <div class="card-tags"><span class="tag">PCB</span><span class="tag">EE</span></div>
-          </div>
-          <div class="card-body">
-            <span class="num">PROJECT 02</span>
-            <h3>PCB Design Project</h3>
-            <p>Coming soon &mdash; a custom printed circuit board, from schematic capture and layout to a fabricated, populated board.</p>
-            <span class="card-cta">Read more
-              <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-
-        <!-- ---------- PROJECT 03 — placeholder ---------- -->
-        <a class="card reveal" id="project-03" href="project-template.html">
-          <div class="card-thumb">
-            <div class="placeholder">[ thumbnail ]</div>
-            <div class="card-tags"><span class="tag">AI / ML</span><span class="tag">Python</span></div>
-          </div>
-          <div class="card-body">
-            <span class="num">PROJECT 03</span>
-            <h3>AI / ML Project</h3>
-            <p>Coming soon &mdash; a machine-learning model trained on a real dataset, with an interactive demo you can try in the browser.</p>
-            <span class="card-cta">Read more
-              <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-
-        <!-- ---------- PROJECT 04 — placeholder ---------- -->
-        <a class="card reveal" id="project-04" href="project-template.html">
-          <div class="card-thumb">
-            <div class="placeholder">[ thumbnail ]</div>
-            <div class="card-tags"><span class="tag">Data</span><span class="tag">Dashboard</span></div>
-          </div>
-          <div class="card-body">
-            <span class="num">PROJECT 04</span>
-            <h3>Data Analysis Dashboard</h3>
-            <p>Coming soon &mdash; an interactive dashboard turning a raw dataset into clear, decision-ready visualizations.</p>
-            <span class="card-cta">Read more
-              <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-
-        <!-- ---------- PROJECT 05 — placeholder ---------- -->
-        <a class="card reveal" id="project-05" href="project-template.html">
-          <div class="card-thumb">
-            <div class="placeholder">[ thumbnail ]</div>
-            <div class="card-tags"><span class="tag">FPGA</span><span class="tag">Verilog</span></div>
-          </div>
-          <div class="card-body">
-            <span class="num">PROJECT 05</span>
-            <h3>FPGA Project</h3>
-            <p>Coming soon &mdash; a digital design implemented on an FPGA, written in HDL and verified in simulation and on hardware.</p>
-            <span class="card-cta">Read more
-              <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-
-        <!-- ---------- PROJECT 06 — placeholder ---------- -->
-        <a class="card reveal" id="project-06" href="project-template.html">
-          <div class="card-thumb">
-            <div class="placeholder">[ thumbnail ]</div>
-            <div class="card-tags"><span class="tag">Web App</span><span class="tag">JS</span></div>
-          </div>
-          <div class="card-body">
-            <span class="num">PROJECT 06</span>
-            <h3>Web App</h3>
-            <p>Coming soon &mdash; a full interactive web application solving a real problem, with a live link you can use right away.</p>
-            <span class="card-cta">Read more
-              <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Available for full-time engineering roles</h2>
+          <p>Electrical, hardware, embedded, and test &amp; validation engineering positions beginning after May 2027 graduation. Open to relocation.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:rc4549@nyu.edu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Contact</a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Résumé</a>
+        </div>
       </div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>© <span id="yr"></span> Rosario Campos</span>
+      <span>© <span id="yr"></span> Rosario Campos · Brooklyn, NY</span>
       <span>
         <a href="mailto:rc4549@nyu.edu">Email</a> ·
-        <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/rosariocamposcampos" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </span>
     </div>
   </footer>
 
-  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
   <script src="main.js"></script>
 </body>
 </html>

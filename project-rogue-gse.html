@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ground Support Equipment (GSE) — NYU Rogue Aerospace — Rosario Campos</title>
+  <meta name="description" content="Wiring and firmware for the ground support equipment that actuates valves and reports pressure remotely during rocket testing.">
+  <meta property="og:title" content="Ground Support Equipment (GSE) — NYU Rogue Aerospace — Rosario Campos">
+  <meta property="og:description" content="Wiring and firmware for the ground support equipment that actuates valves and reports pressure remotely during rocket testing.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237053d6'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'%3ERC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="dot"></span>Rosario Campos</a>
+      <button class="nav-toggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       IMAGES FOR THIS PAGE: put files in images/ with the names shown in each
+       data-slot="..." below (any of .jpg .png .jpeg .webp). They appear on their own.
+       ===================================================================== -->
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+
+      <a class="back-link reveal" href="projects.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        All projects
+      </a>
+
+      <div class="banner reveal">
+        <span class="eyebrow" style="color:rgba(255,255,255,.8)">Project 02 · Embedded Systems · Rocketry</span>
+        <h1 style="margin-top:8px;">Ground Support Equipment (GSE) — NYU Rogue Aerospace</h1>
+        <p>Wiring and firmware for the ground support equipment that actuates valves and reports pressure remotely during rocket testing.</p>
+      </div>
+
+      <div class="detail-meta reveal">
+        <div class="item"><div class="k">Role</div><div class="v">Electrical team member</div></div>
+        <div class="item"><div class="k">Team</div><div class="v">NYU Rogue Aerospace (VIP)</div></div>
+        <div class="item"><div class="k">Tools</div><div class="v">Arduino · XBee · C/C++</div></div>
+        <div class="item"><div class="k">Timeline</div><div class="v">2026 – present</div></div>
+        <div class="item"><div class="k">Status</div><div class="v">Ongoing</div></div>
+      </div>
+
+      <div class="highlights reveal">
+        <h3>Highlights</h3>
+        <ul>
+          <li><strong>Wired and programmed</strong> GSE control and sensing hardware: <strong>12 V solenoid valves, relay modules, servos, pressure sensors, and XBee radios</strong>.</li>
+          <li>Built the <strong>solenoid control channel</strong>: Arduino GPIO → relay module → 12 V battery → solenoid valve, wired through the relay's <strong>normally-open contact</strong> so valves stay de-energized unless commanded.</li>
+          <li>Implemented <strong>XBee wireless serial communication</strong> with the Arduino for <strong>remote valve commands</strong> and <strong>real-time pressure telemetry</strong>.</li>
+          <li>Produced the <strong>wiring diagram</strong> for the Arduino, XBee, relay, and solenoid interconnect.</li>
+          <li><strong>Bench-tested</strong> the system for <strong>sensor accuracy, wireless link stability, and end-to-end valve response</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="detail-prose reveal">
+        <h2>Overview</h2>
+        <p>
+          NYU Rogue Aerospace is a student rocketry team operating through NYU's Vertically Integrated Projects (VIP)
+          program. As a member of the electrical team, I work on the <strong>ground support equipment (GSE)</strong>, the
+          system that opens and closes valves and reports pressure remotely so that operators stay at a safe distance from
+          pressurized hardware during testing.
+        </p>
+        <p>
+          My responsibilities cover the <strong>wiring</strong> and <strong>firmware</strong> for the GSE's
+          <strong>solenoid valves, relays, servos, pressure sensors, and XBee radios</strong>.
+        </p>
+        
+        <figure class="figure">
+          <img data-slot="rogue-gse-overview" alt="Fig 1 — Current GSE bench setup: Arduino Uno, relay modules, breadboard distribution, XBee radio, 12 V solenoid valves, 12 V battery, and a Raspberry Pi touchscreen station." loading="lazy">
+          <figcaption class="figcap">Fig 1 — Current GSE bench setup: Arduino Uno, relay modules, breadboard distribution, XBee radio, 12 V solenoid valves, 12 V battery, and a Raspberry Pi touchscreen station.</figcaption>
+        </figure>
+
+        <h2>System components</h2>
+        
+        <table class="spec">
+            <tr><th>Controller</th><td>Arduino Uno</td></tr>
+            <tr><th>Wireless link</th><td>XBee radios on 5 V adapter boards, serial interface to the Arduino</td></tr>
+            <tr><th>Valve switching</th><td>1-channel 5 V relay modules</td></tr>
+            <tr><th>Valves</th><td>12 V DC solenoid valves</td></tr>
+            <tr><th>Actuators</th><td>Servos for servo-actuated valves</td></tr>
+            <tr><th>Sensing</th><td>Pressure sensors read by the Arduino</td></tr>
+            <tr><th>Load power</th><td>12 V battery</td></tr>
+            <tr><th>Station</th><td>Raspberry Pi with touchscreen display</td></tr>
+        </table>
+
+        <h2>Solenoid control channel</h2>
+        <p>
+          Each solenoid valve is switched through a relay module. The Arduino supplies the module's 5 V logic power and
+          drives its <strong>IN</strong> pin from a GPIO (D4). The module's onboard transistor stage energizes the relay coil,
+          which connects the <strong>12 V battery</strong> to the solenoid through the <strong>COM</strong> and <strong>NO</strong> contacts.
+        </p>
+        <p>
+          Wiring through the <strong>normally-open (NO)</strong> contact means the solenoid is energized only while the
+          Arduino actively commands it. If the controller resets or loses power, the relay opens and the valve
+          returns to its de-energized state. The 12 V load circuit is isolated from the 5 V logic by the relay.
+        </p>
+        
+        <figure class="figure">
+          <img data-slot="rogue-gse-wiring-diagram" alt="Fig 2 — Wiring diagram for one solenoid control channel: Arduino, XBee, relay module, 12 V battery, and solenoid valve." loading="lazy">
+          <figcaption class="figcap">Fig 2 — Wiring diagram for one solenoid control channel: Arduino, XBee, relay module, 12 V battery, and solenoid valve.</figcaption>
+        </figure>
+
+        <h2>Wireless command and telemetry</h2>
+        <p>
+          The XBee radio connects to the Arduino as a <strong>serial device on D10 and D11</strong>, powered from the Arduino's
+          5 V and ground. Commands received over the wireless link are parsed by the Arduino firmware and translated into
+          relay outputs, and <strong>pressure-sensor readings</strong> are transmitted back to the ground station in real time.
+        </p>
+
+        <h2>Design process</h2>
+        <p>
+          I started by sketching the interconnect by hand to settle pin assignments and power routing between the
+          Arduino, XBee, relay, battery, and solenoid, then built and tested the circuit on the bench. The diagram in
+          Fig 2 is the formalized version of that sketch.
+        </p>
+        
+        <figure class="figure">
+          <img data-slot="rogue-gse-sketch" alt="Fig 3 — Original hand-drawn wiring sketch." loading="lazy">
+          <figcaption class="figcap">Fig 3 — Original hand-drawn wiring sketch.</figcaption>
+        </figure>
+
+        <h2>Integration and validation</h2>
+        <p>I build, wire, and bench-test the GSE against three criteria:</p>
+        <ul>
+          <li><strong>Sensor accuracy:</strong> pressure readings verified against a known reference.</li>
+          <li><strong>Wireless link stability:</strong> XBee link reliability under continuous transmission.</li>
+          <li><strong>End-to-end valve response:</strong> correct solenoid actuation in response to commands from the station.</li>
+        </ul>
+
+        <h2>Skills applied</h2>
+        <ul>
+          <li>Relay-based switching of 12 V inductive loads from 5 V microcontroller logic.</li>
+          <li>Fail-safe wiring practice using normally-open contacts.</li>
+          <li>Embedded C/C++ firmware for serial communication, sensor acquisition, and actuator control.</li>
+          <li>XBee configuration for wireless command and telemetry.</li>
+          <li>Wiring diagrams, hardware integration, and structured bench testing in a safety-critical environment.</li>
+        </ul>
+
+      </div>
+
+      <!-- RELATED LINKS: replace "#" with the real URL. Links left as "#" are hidden automatically. -->
+      <div class="links-box reveal">
+        <h3>Related links</h3>
+        <a href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg> NYU Rogue Aerospace</a>
+      </div>
+
+      <div class="pn-nav">
+        <a href="project-nyudronefc.html"><span class="k">← Previous</span><strong>NYUDroneFC Flight Controller PCB</strong></a>
+        <a class="next" href="project-stm32-dev-board.html"><span class="k">Next →</span><strong>NYUno STM32 Development Board</strong></a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Available for full-time engineering roles</h2>
+          <p>Electrical, hardware, embedded, and test &amp; validation engineering positions beginning after May 2027 graduation. Open to relocation.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:rc4549@nyu.edu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Contact</a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="yr"></span> Rosario Campos · Brooklyn, NY</span>
+      <span>
+        <a href="mailto:rc4549@nyu.edu">Email</a> ·
+        <a href="https://github.com/rosariocamposcampos" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/rosario-campos-campos-8a0960252/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
